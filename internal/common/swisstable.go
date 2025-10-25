@@ -1,3 +1,5 @@
+//go:build swiss
+
 package common
 
 import "github.com/cockroachdb/swiss"

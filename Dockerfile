@@ -4,7 +4,7 @@ COPY go.mod go.sum ./
 RUN go mod download -x
 COPY . .
 RUN CGO_ENABLED=0 GOOS=linux \
-    go build -ldflags "-s -w" -o /dicedb/dicedb
+    go build -ldflags "-s -w" -o /dicedb/dicedb ./cmd/dicedb
 
 FROM gcr.io/distroless/static-debian12:nonroot
 WORKDIR /app
