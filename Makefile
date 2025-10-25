@@ -26,8 +26,8 @@ help:  ## Display this help
 ##@ Building
 
 build: ## generate the dicedb binary for the current OS and architecture
-	@echo "Building for $(GOOS)/$(GOARCH)"
-	CGO_ENABLED=0 GOOS=$(GOOS) GOARCH=$(GOARCH) go build -o ./dicedb
+    @echo "Building for $(GOOS)/$(GOARCH)"
+    CGO_ENABLED=0 GOOS=$(GOOS) GOARCH=$(GOARCH) go build -o ./dicedb ./cmd/dicedb
 
 ##@ Testing
 
@@ -67,7 +67,7 @@ run-benchmark-large: ## run the memtier benchmark with large parameters
 
 ##@ Development
 run: ## run dicedb with the default configuration
-	go run main.go
+    go run ./cmd/dicedb
 
 run-docker: ## run dicedb in a Docker container
 	docker run -p 7379:7379 dicedb/dicedb:latest
